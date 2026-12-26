@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-sales-warehouse"
+version = "0.1.0"
+description = "End-to-end ETL pipeline: raw sales CSV to star-schema SQLite warehouse with reject handling, watermark and reporting."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vivek Bhamboo" }]
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["etl_pipeline*"]
