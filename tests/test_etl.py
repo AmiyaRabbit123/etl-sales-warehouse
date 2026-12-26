@@ -1,0 +1,184 @@
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from etl_pipeline.generate_data import generate_rows
+from etl_pipeline.load import load_warehouse
+from etl_pipeline.pipeline import run_pipeline
+from etl_pipeline.report import run_reports
+from etl_pipeline.transform import transform_rows, write_rejects
+
+
+def raw_row(**over):
+    row = {
+        "order_id": "ORD-1", "customer_id": "C100", "customer_name": "aarav sharma",
+        "product_id": "P01", "product_name": "Wireless Headphones",
+        "category": "electronics", "region": " north ",
+        "order_date": "2025-01-15", "quantity": "2", "unit_price": "2999",
+    }
+    row.update(over)
+    return row
+
+
+class TestTransform(unittest.TestCase):
+    def test_clean_row_is_typed_and_standardised(self):
+        clean, rejects = transform_rows([raw_row()])
+        self.assertEqual(len(clean), 1)
+        self.assertEqual(rejects, [])
+        self.assertEqual(clean[0]["customer_name"], "Aarav Sharma")
+        self.assertEqual(clean[0]["region"], "North")
+        self.assertEqual(clean[0]["category"], "Electronics")
+        self.assertEqual(clean[0]["revenue"], 5998.0)
+        self.assertEqual(clean[0]["order_date"].isoformat(), "2025-01-15")
+
+    def test_alternate_date_format_parsed(self):
+        clean, _ = transform_rows([raw_row(order_date="15/01/2025")])
+        self.assertEqual(clean[0]["order_date"].isoformat(), "2025-01-15")
+
+    def test_duplicate_order_rejected(self):
+        clean, rejects = transform_rows([raw_row(), raw_row()])
+        self.assertEqual(len(clean), 1)
+        self.assertEqual(len(rejects), 1)
+        self.assertIn("duplicate", rejects[0].reason)
+
+    def test_missing_value_rejected(self):
+        _, rejects = transform_rows([raw_row(customer_name="")])
+        self.assertIn("missing", rejects[0].reason)
+
+    def test_bad_date_rejected(self):
+        _, rejects = transform_rows([raw_row(order_date="32/13/2025")])
+        self.assertIn("order_date", rejects[0].reason)
+
+    def test_negative_quantity_rejected(self):
+        _, rejects = transform_rows([raw_row(quantity="-2")])
+        self.assertIn("positive", rejects[0].reason)
+
+    def test_bad_price_rejected(self):
+        _, rejects = transform_rows([raw_row(unit_price="free")])
+        self.assertIn("unit_price", rejects[0].reason)
+
+    def test_generated_data_counts(self):
+        rows = generate_rows()
+        clean, rejects = transform_rows(rows)
+        self.assertEqual(len(rows), 128)
+        self.assertEqual(len(clean), 120)
+        self.assertEqual(len(rejects), 8)
+
+    def test_write_rejects(self):
+        _, rejects = transform_rows([raw_row(quantity="-1")])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "rejects.csv"
+            write_rejects(rejects, path)
+            text = path.read_text()
+            self.assertIn("_reject_reason", text)
+            self.assertIn("positive", text)
+
+
+class TestLoad(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = str(Path(self.tmp.name) / "wh.db")
+        clean, _ = transform_rows(generate_rows())
+        self.clean = clean
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_star_schema_loaded(self):
+        stats = load_warehouse(self.db, self.clean)
+        self.assertEqual(stats.fact_inserted, 120)
+        self.assertEqual(stats.fact_skipped_existing, 0)
+        self.assertGreater(stats.dim_customers, 0)
+        self.assertEqual(stats.dim_products, 10)
+        self.assertEqual(stats.dim_regions, 5)
+        conn = sqlite3.connect(self.db)
+        tables = {r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        self.assertTrue({"fact_sales", "dim_customer", "dim_product",
+                         "dim_date", "dim_region", "etl_watermark"} <= tables)
+        # Referential integrity: every fact joins to all dims.
+        orphans = conn.execute("""
+            SELECT COUNT(*) FROM fact_sales f
+            LEFT JOIN dim_customer c ON c.customer_key = f.customer_key
+            LEFT JOIN dim_product p ON p.product_key = f.product_key
+            LEFT JOIN dim_region r ON r.region_key = f.region_key
+            LEFT JOIN dim_date d ON d.date_key = f.date_key
+            WHERE c.customer_key IS NULL OR p.product_key IS NULL
+               OR r.region_key IS NULL OR d.date_key IS NULL
+        """).fetchone()[0]
+        self.assertEqual(orphans, 0)
+        conn.close()
+
+    def test_rerun_is_idempotent_incremental(self):
+        load_warehouse(self.db, self.clean)
+        stats = load_warehouse(self.db, self.clean)
+        self.assertEqual(stats.fact_inserted, 0)
+        self.assertEqual(stats.fact_skipped_existing, 120)
+        conn = sqlite3.connect(self.db)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM fact_sales").fetchone()[0], 120)
+        conn.close()
+
+    def test_incremental_new_rows_only(self):
+        load_warehouse(self.db, self.clean[:100])
+        stats = load_warehouse(self.db, self.clean)
+        self.assertEqual(stats.fact_inserted, 20)
+        self.assertEqual(stats.fact_skipped_existing, 100)
+
+    def test_watermark_recorded(self):
+        stats = load_warehouse(self.db, self.clean)
+        self.assertIsNotNone(stats.watermark)
+        conn = sqlite3.connect(self.db)
+        row = conn.execute(
+            "SELECT last_order_date, rows_loaded_total FROM etl_watermark").fetchone()
+        self.assertEqual(row[0], stats.watermark)
+        self.assertEqual(row[1], 120)
+        conn.close()
+
+    def test_revenue_integrity(self):
+        load_warehouse(self.db, self.clean)
+        conn = sqlite3.connect(self.db)
+        bad = conn.execute(
+            "SELECT COUNT(*) FROM fact_sales WHERE ABS(revenue - quantity*unit_price) > 0.01"
+        ).fetchone()[0]
+        self.assertEqual(bad, 0)
+        conn.close()
+
+
+class TestReportAndPipeline(unittest.TestCase):
+    def test_reports_return_rows_and_totals_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "wh.db")
+            clean, _ = transform_rows(generate_rows())
+            load_warehouse(db, clean)
+            results = run_reports(db)
+            for name, rows in results.items():
+                self.assertTrue(rows, f"{name} returned no rows")
+            total_by_region = sum(r[2] for r in results["revenue_by_region"])
+            total = results["average_order_value"][0][1]
+            self.assertAlmostEqual(total_by_region, total, places=2)
+            self.assertEqual(results["average_order_value"][0][0], 120)
+
+    def test_full_pipeline_end_to_end(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            raw = tmp / "sales_raw.csv"
+            from etl_pipeline.generate_data import main as gen
+            gen(str(raw))
+            result = run_pipeline(raw, tmp / "wh.db", tmp / "rejects.csv")
+            self.assertEqual(result.raw_rows, 128)
+            self.assertEqual(result.clean_rows, 120)
+            self.assertEqual(result.rejected_rows, 8)
+            self.assertEqual(result.load.fact_inserted, 120)
+            self.assertTrue((tmp / "rejects.csv").exists())
+            # Second run: nothing new inserted.
+            result2 = run_pipeline(raw, tmp / "wh.db", tmp / "rejects.csv")
+            self.assertEqual(result2.load.fact_inserted, 0)
+            self.assertEqual(result2.load.fact_skipped_existing, 120)
+
+
+if __name__ == "__main__":
+    unittest.main()
