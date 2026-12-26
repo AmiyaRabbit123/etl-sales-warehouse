@@ -1,0 +1,129 @@
+order_id,customer_id,customer_name,product_id,product_name,category,region,order_date,quantity,unit_price
+ORD-1001,C110,Nikhil Verma,P02,Smart Watch,Electronics,East,2025-01-24,2,4999
+ORD-1002,C103,Sneha Kulkarni,P03,Cotton T-Shirt,Clothing,Central,2025-02-22,1,799
+ORD-1003,C109,Meera Joshi,P07,Bluetooth Speaker,Electronics,North,2025-01-01,2,1999
+ORD-1004,C103,Sneha Kulkarni,P09,Desk Lamp,Home,Central,2025-10-01,2,1499
+ORD-1005,C111,Kavita Rao,P09,Desk Lamp,Home,West,2025-07-08,5,1499
+ORD-1006,C104,Vikram Singh,P01,Wireless Headphones,Electronics,West,2025-03-23,3,2999
+ORD-1007,C104,Vikram Singh,P03,Cotton T-Shirt,Clothing,East,2025-04-25,1,799
+ORD-1008,C101,Priya Nair,P07,Bluetooth Speaker,Electronics,East,2025-02-12,5,1999
+ORD-1009,C104,Vikram Singh,P01,Wireless Headphones,Electronics,North,2025-08-18,4,2999
+ORD-1010,C101,Priya Nair,P09,Desk Lamp,Home,Central,2025-05-27,3,1499
+ORD-1011,C109,Meera Joshi,P04,Running Shoes,Footwear,south,2025-02-02,3,3499
+ORD-1012,C101,Priya Nair,P04,Running Shoes,Footwear,East,2025-02-13,4,3499
+ORD-1013,C110,nikhil verma,P06,Yoga Mat,Fitness,East,2025-03-12,2,1299
+ORD-1014,C110,Nikhil Verma,P05,Steel Water Bottle,Home,North,2025-11-21,5,599
+ORD-1015,C110,Nikhil Verma,P03,Cotton T-Shirt,Clothing,South,2025-09-24,2,799
+ORD-1016,C107,Divya Reddy,P07,Bluetooth Speaker,Electronics,Central,2025-05-21,2,1999
+ORD-1017,C110,Nikhil Verma,P06,Yoga Mat,Fitness,North,08/01/2025,3,1299
+ORD-1018,C106,Karan Patel,P05,Steel Water Bottle,Home,Central,2025-02-07,3,599
+ORD-1019,C103,Sneha Kulkarni,P08,Denim Jeans,Clothing,West,2025-07-21,2,2199
+ORD-1020,C104,Vikram Singh,P03,Cotton T-Shirt,Clothing,Central,2025-04-24,5,799
+ORD-1021,C104,Vikram Singh,P10,Dumbbell Set,Fitness,West,2025-07-19,3,2499
+ORD-1022,C103,Sneha Kulkarni,P03,Cotton T-Shirt,Clothing,north,2025-09-16,1,799
+ORD-1023,C113,Ishita Bose,P02,Smart Watch,Electronics,South,2025-03-21,4,4999
+ORD-1024,C109,Meera Joshi,P02,Smart Watch,Electronics,Central,2025-07-13,4,4999
+ORD-1025,C108,Arjun Malhotra,P05,Steel Water Bottle,Home,North,2025-09-28,1,599
+ORD-1026,C110,nikhil verma,P09,Desk Lamp,Home,East,2025-05-25,1,1499
+ORD-1027,C104,Vikram Singh,P07,Bluetooth Speaker,Electronics,North,2025-03-15,3,1999
+ORD-1028,C108,Arjun Malhotra,P03,Cotton T-Shirt,Clothing,East,2025-09-04,5,799
+ORD-1029,C109,Meera Joshi,P04,Running Shoes,Footwear,South,2025-03-12,5,3499
+ORD-1030,C112,Rahul Gupta,P09,Desk Lamp,Home,East,2025-01-20,4,1499
+ORD-1031,C100,Aarav Sharma,P02,Smart Watch,Electronics,East,2025-06-27,2,4999
+ORD-1032,C100,Aarav Sharma,P04,Running Shoes,Footwear,North,2025-10-03,4,3499
+ORD-1033,C113,Ishita Bose,P02,Smart Watch,Electronics,south,2025-09-25,2,4999
+ORD-1034,C110,Nikhil Verma,P08,Denim Jeans,Clothing,East,06/09/2025,5,2199
+ORD-1035,C113,Ishita Bose,P10,Dumbbell Set,Fitness,Central,2025-07-07,2,2499
+ORD-1036,C111,Kavita Rao,P05,Steel Water Bottle,Home,East,2025-07-22,4,599
+ORD-1037,C114,Aditya Menon,P09,Desk Lamp,Home,South,2025-08-04,2,1499
+ORD-1038,C101,Priya Nair,P06,Yoga Mat,Fitness,Central,2025-01-19,2,1299
+ORD-1039,C109,meera joshi,P04,Running Shoes,Footwear,North,2025-01-03,2,3499
+ORD-1040,C101,Priya Nair,P01,Wireless Headphones,Electronics,Central,2025-06-03,2,2999
+ORD-1041,C104,Vikram Singh,P08,Denim Jeans,Clothing,South,2025-04-18,5,2199
+ORD-1042,C109,Meera Joshi,P08,Denim Jeans,Clothing,West,2025-04-26,4,2199
+ORD-1043,C103,Sneha Kulkarni,P02,Smart Watch,Electronics,West,2025-02-22,3,4999
+ORD-1044,C106,Karan Patel,P07,Bluetooth Speaker,Electronics,north,2025-08-28,1,1999
+ORD-1045,C100,Aarav Sharma,P07,Bluetooth Speaker,Electronics,North,2025-06-26,2,1999
+ORD-1046,C103,Sneha Kulkarni,P04,Running Shoes,Footwear,South,2025-09-15,4,3499
+ORD-1047,C102,Rohan Mehta,P05,Steel Water Bottle,Home,North,2025-08-08,4,599
+ORD-1048,C112,Rahul Gupta,P09,Desk Lamp,Home,Central,2025-02-02,1,1499
+ORD-1049,C101,Priya Nair,P04,Running Shoes,Footwear,West,2025-03-14,4,3499
+ORD-1050,C103,Sneha Kulkarni,P07,Bluetooth Speaker,Electronics,West,2025-01-06,1,1999
+ORD-1051,C106,Karan Patel,P05,Steel Water Bottle,Home,West,10/08/2025,5,599
+ORD-1052,C110,nikhil verma,P08,Denim Jeans,Clothing,East,2025-03-07,2,2199
+ORD-1053,C100,Aarav Sharma,P10,Dumbbell Set,Fitness,East,2025-09-02,1,2499
+ORD-1054,C100,Aarav Sharma,P10,Dumbbell Set,Fitness,Central,2025-08-17,2,2499
+ORD-1055,C100,Aarav Sharma,P09,Desk Lamp,Home,south,2025-02-28,1,1499
+ORD-1056,C109,Meera Joshi,P02,Smart Watch,Electronics,South,2025-11-28,4,4999
+ORD-1057,C101,Priya Nair,P10,Dumbbell Set,Fitness,Central,2025-04-19,1,2499
+ORD-1058,C109,Meera Joshi,P02,Smart Watch,Electronics,Central,2025-07-22,5,4999
+ORD-1059,C108,Arjun Malhotra,P06,Yoga Mat,Fitness,East,2025-05-07,2,1299
+ORD-1060,C104,Vikram Singh,P07,Bluetooth Speaker,Electronics,East,2025-03-22,4,1999
+ORD-1061,C105,Ananya Iyer,P02,Smart Watch,Electronics,Central,2025-01-15,5,4999
+ORD-1062,C101,Priya Nair,P02,Smart Watch,Electronics,Central,2025-09-07,3,4999
+ORD-1063,C102,Rohan Mehta,P06,Yoga Mat,Fitness,East,2025-02-08,3,1299
+ORD-1064,C102,Rohan Mehta,P08,Denim Jeans,Clothing,East,2025-09-23,5,2199
+ORD-1065,C112,rahul gupta,P09,Desk Lamp,Home,Central,2025-01-22,3,1499
+ORD-1066,C114,Aditya Menon,P02,Smart Watch,Electronics,north,2025-03-09,1,4999
+ORD-1067,C111,Kavita Rao,P09,Desk Lamp,Home,East,2025-03-09,5,1499
+ORD-1068,C103,Sneha Kulkarni,P06,Yoga Mat,Fitness,East,22/04/2025,5,1299
+ORD-1069,C107,Divya Reddy,P05,Steel Water Bottle,Home,West,2025-01-03,3,599
+ORD-1070,C100,Aarav Sharma,P01,Wireless Headphones,Electronics,South,2025-06-25,3,2999
+ORD-1071,C102,Rohan Mehta,P08,Denim Jeans,Clothing,West,2025-09-23,5,2199
+ORD-1072,C100,Aarav Sharma,P02,Smart Watch,Electronics,South,2025-02-23,5,4999
+ORD-1073,C100,Aarav Sharma,P06,Yoga Mat,Fitness,South,2025-10-18,4,1299
+ORD-1074,C102,Rohan Mehta,P01,Wireless Headphones,Electronics,North,2025-05-12,3,2999
+ORD-1075,C103,Sneha Kulkarni,P04,Running Shoes,Footwear,East,2025-11-04,5,3499
+ORD-1076,C114,Aditya Menon,P07,Bluetooth Speaker,Electronics,South,2025-10-24,2,1999
+ORD-1077,C113,Ishita Bose,P03,Cotton T-Shirt,Clothing,north,2025-03-14,2,799
+ORD-1078,C111,kavita rao,P06,Yoga Mat,Fitness,South,2025-07-26,3,1299
+ORD-1079,C102,Rohan Mehta,P02,Smart Watch,Electronics,North,2025-07-28,4,4999
+ORD-1080,C103,Sneha Kulkarni,P04,Running Shoes,Footwear,East,2025-08-12,2,3499
+ORD-1081,C103,Sneha Kulkarni,P01,Wireless Headphones,Electronics,West,2025-11-07,3,2999
+ORD-1082,C104,Vikram Singh,P02,Smart Watch,Electronics,Central,2025-05-12,4,4999
+ORD-1083,C110,Nikhil Verma,P09,Desk Lamp,Home,North,2025-06-01,3,1499
+ORD-1084,C102,Rohan Mehta,P10,Dumbbell Set,Fitness,North,2025-05-02,5,2499
+ORD-1085,C106,Karan Patel,P06,Yoga Mat,Fitness,Central,14/06/2025,5,1299
+ORD-1086,C101,Priya Nair,P07,Bluetooth Speaker,Electronics,East,2025-10-07,1,1999
+ORD-1087,C111,Kavita Rao,P07,Bluetooth Speaker,Electronics,Central,2025-01-17,2,1999
+ORD-1088,C105,Ananya Iyer,P07,Bluetooth Speaker,Electronics,east,2025-02-22,5,1999
+ORD-1089,C105,Ananya Iyer,P02,Smart Watch,Electronics,East,2025-05-17,4,4999
+ORD-1090,C105,Ananya Iyer,P07,Bluetooth Speaker,Electronics,South,2025-05-18,2,1999
+ORD-1091,C106,karan patel,P07,Bluetooth Speaker,Electronics,South,2025-11-24,5,1999
+ORD-1092,C109,Meera Joshi,P05,Steel Water Bottle,Home,North,2025-07-18,3,599
+ORD-1093,C104,Vikram Singh,P04,Running Shoes,Footwear,Central,2025-07-26,5,3499
+ORD-1094,C110,Nikhil Verma,P06,Yoga Mat,Fitness,West,2025-08-15,2,1299
+ORD-1095,C108,Arjun Malhotra,P08,Denim Jeans,Clothing,North,2025-03-22,3,2199
+ORD-1096,C108,Arjun Malhotra,P10,Dumbbell Set,Fitness,South,2025-06-03,3,2499
+ORD-1097,C103,Sneha Kulkarni,P04,Running Shoes,Footwear,North,2025-03-01,2,3499
+ORD-1098,C107,Divya Reddy,P10,Dumbbell Set,Fitness,West,2025-02-15,5,2499
+ORD-1099,C103,Sneha Kulkarni,P07,Bluetooth Speaker,Electronics,south,2025-08-13,2,1999
+ORD-1100,C110,Nikhil Verma,P01,Wireless Headphones,Electronics,West,2025-02-25,2,2999
+ORD-1101,C102,Rohan Mehta,P09,Desk Lamp,Home,Central,2025-08-02,2,1499
+ORD-1102,C114,Aditya Menon,P02,Smart Watch,Electronics,West,05/08/2025,5,4999
+ORD-1103,C108,Arjun Malhotra,P10,Dumbbell Set,Fitness,West,2025-06-25,5,2499
+ORD-1104,C113,ishita bose,P09,Desk Lamp,Home,Central,2025-07-27,4,1499
+ORD-1105,C114,Aditya Menon,P03,Cotton T-Shirt,Clothing,East,2025-08-15,2,799
+ORD-1106,C113,Ishita Bose,P05,Steel Water Bottle,Home,South,2025-09-16,3,599
+ORD-1107,C107,Divya Reddy,P02,Smart Watch,Electronics,East,2025-05-08,3,4999
+ORD-1108,C105,Ananya Iyer,P09,Desk Lamp,Home,South,2025-02-05,2,1499
+ORD-1109,C106,Karan Patel,P03,Cotton T-Shirt,Clothing,West,2025-04-03,4,799
+ORD-1110,C105,Ananya Iyer,P09,Desk Lamp,Home,north,2025-08-14,2,1499
+ORD-1111,C113,Ishita Bose,P07,Bluetooth Speaker,Electronics,Central,2025-07-25,1,1999
+ORD-1112,C113,Ishita Bose,P10,Dumbbell Set,Fitness,North,2025-07-16,3,2499
+ORD-1113,C104,Vikram Singh,P07,Bluetooth Speaker,Electronics,Central,2025-07-18,5,1999
+ORD-1114,C114,Aditya Menon,P04,Running Shoes,Footwear,East,2025-08-08,4,3499
+ORD-1115,C107,Divya Reddy,P01,Wireless Headphones,Electronics,West,2025-07-11,2,2999
+ORD-1116,C113,Ishita Bose,P08,Denim Jeans,Clothing,Central,2025-03-20,1,2199
+ORD-1117,C114,aditya menon,P07,Bluetooth Speaker,Electronics,North,2025-10-19,1,1999
+ORD-1118,C110,Nikhil Verma,P07,Bluetooth Speaker,Electronics,West,2025-03-28,2,1999
+ORD-1119,C100,Aarav Sharma,P05,Steel Water Bottle,Home,South,11/07/2025,4,599
+ORD-1120,C105,Ananya Iyer,P06,Yoga Mat,Fitness,West,2025-07-09,3,1299
+ORD-1001,C110,Nikhil Verma,P02,Smart Watch,Electronics,East,2025-01-24,2,4999
+ORD-9001,C103,,P03,Cotton T-Shirt,Clothing,Central,2025-02-22,1,799
+ORD-9002,C109,Meera Joshi,P07,Bluetooth Speaker,Electronics,North,32/13/2025,2,1999
+ORD-9003,C103,Sneha Kulkarni,P09,Desk Lamp,Home,Central,2025-10-01,-2,1499
+ORD-9004,C111,Kavita Rao,P09,Desk Lamp,Home,West,2025-07-08,two,1499
+ORD-9005,C104,Vikram Singh,P01,Wireless Headphones,Electronics,West,2025-03-23,3,free
+ORD-9006,C104,Vikram Singh,P03,Cotton T-Shirt,Clothing,,2025-04-25,1,799
+ORD-9007,C101,Priya Nair,P07,Bluetooth Speaker,Electronics,East,2025-02-12,5,0
