@@ -1,0 +1,37 @@
+"""Pipeline runner: extract -> transform -> load, with stage counts."""
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+from .extract import extract_csv
+from .load import LoadStats, load_warehouse
+from .transform import transform_rows, write_rejects
+
+log = logging.getLogger("etl_pipeline")
+
+
+@dataclass
+class PipelineResult:
+    raw_rows: int
+    clean_rows: int
+    rejected_rows: int
+    load: LoadStats
+
+
+def run_pipeline(raw_path, db_path, reject_path) -> PipelineResult:
+    log.info("EXTRACT  reading %s", raw_path)
+    raw = extract_csv(raw_path)
+    log.info("EXTRACT  %d raw rows", len(raw))
+
+    clean, rejects = transform_rows(raw)
+    log.info("TRANSFORM %d clean, %d rejected", len(clean), len(rejects))
+    write_rejects(rejects, reject_path)
+    log.info("TRANSFORM rejects written to %s", reject_path)
+
+    stats = load_warehouse(db_path, clean)
+    log.info("LOAD     %d facts inserted, %d already present (skipped), watermark=%s",
+             stats.fact_inserted, stats.fact_skipped_existing, stats.watermark)
+
+    return PipelineResult(len(raw), len(clean), len(rejects), stats)
