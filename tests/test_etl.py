@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+import io
 import sqlite3
 import subprocess
 import sys
@@ -8,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from etl_pipeline.cli import main
 from etl_pipeline.generate_data import generate_rows
 from etl_pipeline.load import load_warehouse
 from etl_pipeline.pipeline import run_pipeline
@@ -164,6 +167,39 @@ class TestReportAndPipeline(unittest.TestCase):
             self.assertAlmostEqual(total_by_region, total, places=2)
             self.assertEqual(results["average_order_value"][0][0], 120)
 
+    def test_customer_lifetime_value_keeps_namesakes_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "wh.db")
+            orders, rejects = transform_rows([
+                raw_row(unit_price="10.25"),
+                raw_row(order_id="ORD-2", order_date="2025-02-12", quantity="1", unit_price="5"),
+                raw_row(order_id="ORD-3", customer_id="C200", unit_price="8"),
+            ])
+            self.assertEqual(rejects, [])
+            load_warehouse(db, orders)
+            load_warehouse(db, orders)
+            self.assertNotIn("customer_lifetime_value", run_reports(db))
+            self.assertEqual(run_reports(db, customer_lifetime_value=True), {
+                "customer_lifetime_value": [
+                    ("C100", "Aarav Sharma", 2, 25.5),
+                    ("C200", "Aarav Sharma", 1, 16.0),
+                ],
+            })
+
+    def test_customer_lifetime_value_cli_lists_every_customer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "wh.db")
+            orders, _ = transform_rows([
+                raw_row(order_id=f"ORD-{i}", customer_id=f"C{i}") for i in reversed(range(6))
+            ])
+            load_warehouse(db, orders)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main(["report", "--db", db, "--customer-lifetime-value"]), 0)
+            lines = output.getvalue().strip().splitlines()
+            self.assertEqual(lines[0], "== Customer Lifetime Value ==")
+            self.assertEqual([line.split("|")[0].strip() for line in lines[1:]],
+                             [f"C{i}" for i in range(6)])
     def test_monthly_report_groups_by_year_and_month(self):
         # Deliberately insert out of chronological order and span years.
         raw = [
