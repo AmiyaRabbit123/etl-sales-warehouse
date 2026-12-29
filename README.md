@@ -49,6 +49,7 @@ python3 -m etl_pipeline generate   # regenerate fictional raw data (optional)
 python3 -m etl_pipeline run        # extract -> transform -> load
 python3 -m etl_pipeline run        # run again: 0 inserted, 120 skipped
 python3 -m etl_pipeline report     # revenue by month/region/category, etc.
+python3 -m etl_pipeline report --monthly  # monthly revenue only (year, month, name, orders, revenue)
 python3 -m unittest discover -s tests -v
 ```
 
