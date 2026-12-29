@@ -50,10 +50,22 @@ QUERIES: dict[str, str] = {
 }
 
 
-def run_reports(db_path: str | Path) -> dict[str, list[tuple]]:
+CUSTOMER_LIFETIME_VALUE = """
+    SELECT c.customer_id, c.customer_name, COUNT(*) AS orders,
+           ROUND(SUM(f.revenue), 2) AS lifetime_value
+    FROM fact_sales f JOIN dim_customer c ON c.customer_key = f.customer_key
+    GROUP BY c.customer_id, c.customer_name
+    ORDER BY lifetime_value DESC, c.customer_id
+"""
+
+
+def run_reports(
+    db_path: str | Path, *, customer_lifetime_value: bool = False
+) -> dict[str, list[tuple]]:
+    queries = {"customer_lifetime_value": CUSTOMER_LIFETIME_VALUE} if customer_lifetime_value else QUERIES
     conn = connect(db_path)
     try:
-        return {name: conn.execute(sql).fetchall() for name, sql in QUERIES.items()}
+        return {name: conn.execute(sql).fetchall() for name, sql in queries.items()}
     finally:
         conn.close()
 

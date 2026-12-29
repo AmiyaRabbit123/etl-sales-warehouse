@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p_rep = sub.add_parser("report", help="run reporting queries")
     p_rep.add_argument("--db", default="warehouse.db")
+    p_rep.add_argument("--customer-lifetime-value", action="store_true",
+                       help="show only order count and total recorded revenue per customer")
 
     p_gen = sub.add_parser("generate", help="regenerate fictional raw data")
     p_gen.add_argument("--out", default="data/raw/sales_raw.csv")
@@ -42,7 +44,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Warehouse: {args.db} | Rejects: {args.rejects}")
         return 0
     if args.command == "report":
-        print(format_reports(run_reports(args.db)))
+        results = run_reports(args.db, customer_lifetime_value=args.customer_lifetime_value)
+        print(format_reports(results))
         return 0
     return 1
 
