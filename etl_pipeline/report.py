@@ -50,10 +50,12 @@ QUERIES: dict[str, str] = {
 }
 
 
-def run_reports(db_path: str | Path) -> dict[str, list[tuple]]:
+def run_reports(db_path: str | Path, *, monthly_only: bool = False) -> dict[str, list[tuple]]:
+    """Run all reports by default, or only the monthly revenue query."""
+    queries = {"revenue_by_month": QUERIES["revenue_by_month"]} if monthly_only else QUERIES
     conn = connect(db_path)
     try:
-        return {name: conn.execute(sql).fetchall() for name, sql in QUERIES.items()}
+        return {name: conn.execute(sql).fetchall() for name, sql in queries.items()}
     finally:
         conn.close()
 
