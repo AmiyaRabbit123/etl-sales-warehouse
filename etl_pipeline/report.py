@@ -60,9 +60,11 @@ CUSTOMER_LIFETIME_VALUE = """
 
 
 def run_reports(
-    db_path: str | Path, *, customer_lifetime_value: bool = False
+    db_path: str | Path, *, customer_lifetime_value: bool = False, monthly_only: bool = False
 ) -> dict[str, list[tuple]]:
     queries = {"customer_lifetime_value": CUSTOMER_LIFETIME_VALUE} if customer_lifetime_value else QUERIES
+    if monthly_only and not customer_lifetime_value:
+      queries = {"revenue_by_month": QUERIES["revenue_by_month"]}
     conn = connect(db_path)
     try:
         return {name: conn.execute(sql).fetchall() for name, sql in queries.items()}

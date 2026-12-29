@@ -1,9 +1,11 @@
 from contextlib import redirect_stdout
 import io
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -198,6 +200,66 @@ class TestReportAndPipeline(unittest.TestCase):
             self.assertEqual(lines[0], "== Customer Lifetime Value ==")
             self.assertEqual([line.split("|")[0].strip() for line in lines[1:]],
                              [f"C{i}" for i in range(6)])
+    def test_monthly_report_groups_by_year_and_month(self):
+        # Deliberately insert out of chronological order and span years.
+        raw = [
+            raw_row(order_id="M1", order_date="2025-12-03", quantity="1", unit_price="5.50"),
+            raw_row(order_id="M2", order_date="2025-01-15", quantity="2", unit_price="10.10"),
+            raw_row(order_id="M3", order_date="2024-12-31", quantity="3", unit_price="7.00"),
+            raw_row(order_id="M4", order_date="2025-01-28", quantity="1", unit_price="7.25"),
+        ]
+        clean, rejects = transform_rows(raw)
+        self.assertEqual(rejects, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "wh.db"
+            load_warehouse(db, clean)
+            results = run_reports(db, monthly_only=True)
+            self.assertEqual(list(results), ["revenue_by_month"])
+            self.assertEqual(results["revenue_by_month"], [
+                (2024, 12, date(2024, 12, 1).strftime("%B"), 1, 21.0),
+                (2025, 1, date(2025, 1, 1).strftime("%B"), 2, 27.45),
+                (2025, 12, date(2025, 12, 1).strftime("%B"), 1, 5.5),
+            ])
+            all_reports = run_reports(db)
+            self.assertEqual(all_reports["revenue_by_month"], results["revenue_by_month"])
+            self.assertIn("revenue_by_region", all_reports)
+            self.assertAlmostEqual(
+                sum(row[4] for row in results["revenue_by_month"]),
+                all_reports["average_order_value"][0][1],
+                places=2,
+            )
+
+    def test_cli_monthly_flag_prints_only_monthly_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "wh.db"
+            clean, _ = transform_rows([raw_row(order_id="M1")])
+            load_warehouse(db, clean)
+            command = [sys.executable, "-m", "etl_pipeline", "report", "--db", str(db)]
+            cwd = Path(__file__).resolve().parents[1]
+            result = subprocess.run(
+                [*command, "--monthly"], capture_output=True, text=True, check=True, cwd=cwd,
+            )
+            self.assertEqual(result.stdout.strip().splitlines(), [
+                "== Revenue By Month ==",
+                f"  2025 | 1 | {date(2025, 1, 1).strftime('%B')} | 1 | 5998.0",
+            ])
+            default = subprocess.run(command, capture_output=True, text=True, check=True, cwd=cwd)
+            self.assertIn("== Revenue By Month ==", default.stdout)
+            self.assertIn("== Revenue By Region ==", default.stdout)
+
+    def test_cli_monthly_flag_handles_empty_warehouse(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "wh.db"
+            load_warehouse(db, [])
+            result = subprocess.run(
+                [sys.executable, "-m", "etl_pipeline", "report", "--db", str(db), "--monthly"],
+                capture_output=True, text=True, check=True,
+                cwd=Path(__file__).resolve().parents[1],
+            )
+            self.assertEqual(result.stdout.strip().splitlines(), [
+                "== Revenue By Month ==",
+                "  (no rows)",
+            ])
 
     def test_full_pipeline_end_to_end(self):
         with tempfile.TemporaryDirectory() as tmp:
